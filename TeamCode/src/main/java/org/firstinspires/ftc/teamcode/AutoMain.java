@@ -49,18 +49,18 @@ public class AutoMain extends LinearOpMode {
        intakeSubsystem = new IntakeSubsystem(this);
 
 
-       encoderShooterCommand = new EncoderShooterCommand(intakeSubsystem, feederSubsystem, flywheelSubsystem, elapsedTime);
+       encoderShooterCommand = new EncoderShooterCommand(intakeSubsystem, feederSubsystem, flywheelSubsystem, elapsedTime, telemetry);
        encoderFeederCommand = new EncoderFeederCommand(feederSubsystem, elapsedTime);
-       encoderDriveCommand = new EncoderDriveCommand(mecanumDriveSubsystem, this, telemetry);
+       encoderDriveCommand = new EncoderDriveCommand(mecanumDriveSubsystem, this, telemetry, elapsedTime);
        encoderFlywheelCommand = new EncoderFlywheelCommand(flywheelSubsystem, elapsedTime);
-       encoderStrafingCommand = new EncoderStrafingCommand(mecanumDriveSubsystem,this, telemetry);
+       encoderStrafingCommand = new EncoderStrafingCommand(mecanumDriveSubsystem,this, telemetry, elapsedTime);
        encoderTurningCommand = new EncoderTurningCommand(mecanumDriveSubsystem,this, telemetry);
        encoderIntakeCommand = new EncoderIntakeCommand(intakeSubsystem, elapsedTime);
 
         waitForStart();
 
         //Initial shoot
-        encoderShooterCommand.EncoderShooterOperate(5);
+        //encoderShooterCommand.EncoderShooterOperate(5);
 //        encoderFlywheelCommand.EncoderFlywheelOperate(.53);
 //        sleep(2000);
 //        encoderIntakeCommand.EncoderIntakeOperate(.45);
@@ -71,28 +71,46 @@ public class AutoMain extends LinearOpMode {
 //        encoderFeederCommand.shutdown();
 
 //        //Move to garden
-        encoderDriveCommand.EncoderDriveOperate(-24, "BACKWARD");
-        sleep(4000);
+        //encoderDriveCommand.EncoderDriveOperate(-24, "BACKWARD");
+        //encoderTurningCommand.EncoderTurningOperate(-63.43, "RIGHT");
 
-        encoderTurningCommand.EncoderTurningOperate(63.43, "RIGHT");
-
-
-
-
-        encoderFeederCommand.encoderFeederOperate(-0.25);
-        encoderDriveCommand.EncoderDriveOperate(50, "FORWARD");
-        encoderIntakeCommand.EncoderIntakeOperate(1);
-        encoderDriveCommand.EncoderDriveOperatePower(6, 0.2, "FORWARD");
-        sleep(3000);
-        encoderIntakeCommand.shutdown();
+//        encoderDriveCommand.EncoderDriveOperate(-12, "BACKWARD");
+//        encoderTurningCommand.EncoderTurningOperate(-80, "RIGHT");
 //
-//        //Move to shoot again
+//
+//
+//
+//        encoderFeederCommand.encoderFeederOperate(-0.25);
+//        encoderIntakeCommand.EncoderIntakeOperate(1);
+//        encoderDriveCommand.EncoderDriveOperate(45, "FORWARD");
+//        encoderDriveCommand.EncoderDriveOperatePower(7, 2, "Forward");
+//        sleep(3000);
+//        encoderIntakeCommand.shutdown();
+
+
+        //Initial shoot
+        encoderShooterCommand.EncoderShooterOperate(5);
+        encoderTurningCommand.EncoderTurningOperate(-90, "RIGHT");
+        encoderStrafingCommand.EncoderStrafeOperatePowerTime(2, -.5, "LEFT");
+
+
+
+        //Garden
+        encoderFeederCommand.encoderFeederOperate(-0.25);
+        encoderIntakeCommand.EncoderIntakeOperate(1);
+        encoderDriveCommand.EncoderDriveOperate(25, "FORWARD");
+        encoderDriveCommand.EncoderDriveOperatePowerTime(4, 0.25, "Forward");
+        encoderIntakeCommand.shutdown();
+        encoderFeederCommand.shutdown();
+
+
+        //Move to shoot again
         encoderDriveCommand.EncoderDriveOperate(-12, "BACKWARD");
         encoderStrafingCommand.EncoderDriveOperate(12, "RIGHT");
         encoderTurningCommand.EncoderTurningOperate(101, "RIGHT");
         encoderDriveCommand.EncoderDriveOperate(124, "FORWARD");
         encoderTurningCommand.EncoderTurningOperate(169, "LEFT");
-        encoderDriveCommand.EncoderDriveOperatePower(-6, 0.2, "BACKWARD");
+        encoderDriveCommand.EncoderDriveOperatePowerTime(3, 0.2, "BACKWARD");
 //
 //        //shoot
         encoderShooterCommand.EncoderShooterOperate(5);
@@ -104,9 +122,8 @@ public class AutoMain extends LinearOpMode {
 //
 //
 //        /*park*/
-        encoderDriveCommand.EncoderDriveOperate(48,"FORWARD");
-        encoderStrafingCommand.EncoderDriveOperate(60,"RIGHT" );
-
+        encoderDriveCommand.EncoderDriveOperate(-14, "BACKWARD");
+        encoderStrafingCommand.EncoderDriveOperate(-60, "LEFT");
 
 
     }

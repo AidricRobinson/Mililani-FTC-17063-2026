@@ -1,24 +1,29 @@
 
 package org.firstinspires.ftc.teamcode.Subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 public class FlowerSubsystem {
     //false comment used to check if the github is linked :D
-    Servo flower;
+    DcMotorEx flowerMotor;
 
     public FlowerSubsystem(OpMode opMode){
-        //flower = opMode.hardwareMap.get(Servo.class,"FlowerServo");
+        //flowerMotor = opMode.hardwareMap.get(DcMotorEx.class,"flowerMotor");
 
     }
-    public void setFlowerServoPosition(double pos){
-        flower.setPosition(pos);
-    }
 
-    public double getPosition()
+    public void runDown()
     {
-        return flower.getPosition();
+        flowerMotor.setPower(-0.1);
     }
-    public void shutdown(){
-        flower.setPosition(0);
+
+    public void runUp()
+    {
+        flowerMotor.setPower(0.1);
+    }
+
+    public void shutdown()
+    {
+        flowerMotor.setPower(0);
     }
 }

@@ -50,19 +50,19 @@ public class AutoSupport extends LinearOpMode {
 
 
         encoderFeederCommand = new EncoderFeederCommand(feederSubsystem, elapsedTime);
-        encoderDriveCommand = new EncoderDriveCommand(mecanumDriveSubsystem, this, telemetry);
+        encoderDriveCommand = new EncoderDriveCommand(mecanumDriveSubsystem, this, telemetry, elapsedTime);
         encoderFlywheelCommand = new EncoderFlywheelCommand(flywheelSubsystem, elapsedTime);
-        encoderStrafingCommand = new EncoderStrafingCommand(mecanumDriveSubsystem, this, telemetry);
+        encoderStrafingCommand = new EncoderStrafingCommand(mecanumDriveSubsystem, this, telemetry, elapsedTime);
         encoderTurningCommand = new EncoderTurningCommand(mecanumDriveSubsystem, this, telemetry  );
         encoderIntakeCommand = new EncoderIntakeCommand(intakeSubsystem, elapsedTime);
 
-        encoderShooterCommand = new EncoderShooterCommand(intakeSubsystem, feederSubsystem, flywheelSubsystem, elapsedTime);
+        encoderShooterCommand = new EncoderShooterCommand(intakeSubsystem, feederSubsystem, flywheelSubsystem, elapsedTime, telemetry);
 
         ;
 
         waitForStart();
         //wait to shoot
-        //sleep(Constants.WaitTime.supportAutoWait);
+        sleep(Constants.WaitTime.supportAutoWait);
 
         //shoot
 //        encoderFlywheelCommand.EncoderFlywheelOperate(.5);

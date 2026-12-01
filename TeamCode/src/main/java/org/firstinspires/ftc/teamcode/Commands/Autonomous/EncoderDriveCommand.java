@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.Commands.Autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
@@ -11,10 +13,13 @@ public class EncoderDriveCommand {
     PIDController  m_PIDController;
     Telemetry telemetry;
     LinearOpMode m_LinearOpMode;
-    public EncoderDriveCommand(MecanumDriveSubsystem mecanumDriveSubsystem, LinearOpMode linearOpMode, Telemetry telemetry){
+
+    ElapsedTime elapsedTime;
+    public EncoderDriveCommand(MecanumDriveSubsystem mecanumDriveSubsystem, LinearOpMode linearOpMode, Telemetry telemetry, ElapsedTime elapsedTime){
         this.mecanumDriveSubsystem = mecanumDriveSubsystem;
-        m_PIDController = new PIDController(0.0009/*kP tbd*/, 0 ,0 , 0.07) ;
+        m_PIDController = new PIDController(0.0009/*kP tbd*/, 0 ,0 , .15) ;
         m_LinearOpMode = linearOpMode;
+        this.elapsedTime = elapsedTime;
         this.telemetry = telemetry;
 
     }
@@ -27,7 +32,7 @@ public class EncoderDriveCommand {
                 m_PIDController.setProcessVariable(mecanumDriveSubsystem.encoderReading()[0]);
                 telemetry.addData("error:", m_PIDController.getError());
                 telemetry.update();
-//
+
                 if(Math.abs(m_PIDController.getError()) < 10){
                     break;
                 }
@@ -48,16 +53,31 @@ public class EncoderDriveCommand {
 
         while (m_LinearOpMode.opModeIsActive()){
             m_PIDController.setProcessVariable(mecanumDriveSubsystem.encoderReading()[0]);
+            telemetry.addData("Error", m_PIDController.getError());
+            telemetry.update();
 
-            if(Math.abs(m_PIDController.getError()) < 10){
+            if(Math.abs(m_PIDController.getError()) < 50){
                 break;
             }
 
-            double powerOutput = power;
+
+            double powerOutput = m_PIDController.getOutput() * power;
             mecanumDriveSubsystem.setLeftBackPower(powerOutput);
             mecanumDriveSubsystem.setLeftFrontPower(powerOutput);
             mecanumDriveSubsystem.setRightBackPower(powerOutput);
             mecanumDriveSubsystem.setRightFrontPower(powerOutput);
+        }
+        mecanumDriveSubsystem.shutdown();
+    }
+
+    public void EncoderDriveOperatePowerTime(double seconds, double power, String direction){
+        double startTime = elapsedTime.seconds();
+        double endTime = startTime + seconds;
+        while (elapsedTime.seconds() < endTime){
+            mecanumDriveSubsystem.setLeftBackPower(power);
+            mecanumDriveSubsystem.setLeftFrontPower(power);
+            mecanumDriveSubsystem.setRightBackPower(power);
+            mecanumDriveSubsystem.setRightFrontPower(power);
         }
         mecanumDriveSubsystem.shutdown();
     }

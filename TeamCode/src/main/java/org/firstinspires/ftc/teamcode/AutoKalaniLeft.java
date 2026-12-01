@@ -40,6 +40,7 @@ public class AutoKalaniLeft extends LinearOpMode {
         flywheelSubsystem = new FlywheelSubsystem(this);
         mecanumDriveSubsystem = new MecanumDriveSubsystem(this.hardwareMap, this);
         feederSubsystem = new FeederSubsystem(this);
+
         flowerSubsystem = new FlowerSubsystem(this);
         intakeSubsystem = new IntakeSubsystem(this);
 

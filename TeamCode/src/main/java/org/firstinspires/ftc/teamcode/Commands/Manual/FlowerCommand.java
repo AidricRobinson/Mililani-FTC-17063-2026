@@ -17,21 +17,24 @@ public class FlowerCommand {
         this.gamepad = gamepad;
     }
     public void operate(){
-        if(gamepad.right_bumper && toggle && toggley)
+        if(gamepad.a && toggley)
         {
-            flowerSubsystem.setFlowerServoPosition(0);
-            toggle = false;
+            flowerSubsystem.runUp();
             toggley = false;
         }
-        else if(gamepad.right_bumper && !toggle && toggley)
-        {
-            flowerSubsystem.setFlowerServoPosition(1);
-            toggle = true;
-            toggley = false;
-
-        }
-        else if (!gamepad.right_bumper && !toggley) {
+        else if (!gamepad.a && !toggley) {
             toggley = true;
+            flowerSubsystem.shutdown();
+        }
+
+
+        if(gamepad.b && toggle)
+        {
+            flowerSubsystem.runUp();
+            toggle = false;
+        }
+        else if (!gamepad.b && !toggle) {
+            toggle = true;
         }
 
     }

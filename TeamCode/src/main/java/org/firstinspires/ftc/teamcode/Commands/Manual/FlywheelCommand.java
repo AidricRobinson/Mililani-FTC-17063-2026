@@ -26,7 +26,7 @@ public class FlywheelCommand {
         this.pidControllerShooter = new PIDControllerShooter(0.0025, 0.00019, .002);
 //        kP = .0000125;
 //        kFF = 1/5000.0;
-        setPoint = 2600;//2650 maybe 2600 is 2350
+        setPoint = 2500;//2650 maybe 2600 is 2350 was 2600 at comp
     }
     public void operate(){
         pidControllerShooter.createSetPoint(setPoint);

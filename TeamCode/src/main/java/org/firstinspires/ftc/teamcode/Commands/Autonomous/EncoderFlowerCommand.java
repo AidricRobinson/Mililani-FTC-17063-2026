@@ -15,12 +15,20 @@ public class EncoderFlowerCommand {
         this.elapsedTime = elapsedTime;
     }
 
-    public void encoderFlowerOperate(Double pos)
+    public void encoderFlowerUp()
     {
         startTime = elapsedTime.milliseconds();
         while(elapsedTime.milliseconds() < startTime + 2000)//time is tbd
         {
-            flowerSubsystem.setFlowerServoPosition(pos);
+            flowerSubsystem.runUp();
+        }
+    }
+    public void encoderFlowerDown()
+    {
+        startTime = elapsedTime.milliseconds();
+        while(elapsedTime.milliseconds() < startTime + 2000)//time is tbd
+        {
+            flowerSubsystem.runDown();
         }
     }
 
