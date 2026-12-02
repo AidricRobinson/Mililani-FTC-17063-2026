@@ -14,7 +14,18 @@ public class FlowerSubsystem {
 
     public void runDown()
     {
-        flowerMotor.setPower(-0.1);
+        int rotation = (int) (28/3); //test how far tung thingy tugn gop
+        int start = flowerMotor.getCurrentPosition();
+        int end = start + rotation;
+
+        while(true)
+        {
+            flowerMotor.setPower(.1);
+            if(flowerMotor.getCurrentPosition() == end)
+            {
+                break;
+            }
+        }
     }
 
     public void runUp()
