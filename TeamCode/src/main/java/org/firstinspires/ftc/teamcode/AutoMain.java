@@ -58,72 +58,14 @@ public class AutoMain extends LinearOpMode {
        encoderIntakeCommand = new EncoderIntakeCommand(intakeSubsystem, elapsedTime);
 
         waitForStart();
-
-        //Initial shoot
-        //encoderShooterCommand.EncoderShooterOperate(5);
-//        encoderFlywheelCommand.EncoderFlywheelOperate(.53);
-//        sleep(2000);
-//        encoderIntakeCommand.EncoderIntakeOperate(.45);
-//        encoderFeederCommand.encoderFeederOperate(1);
-//        sleep(5000);
-//        encoderFlywheelCommand.shutdown();
-//        encoderIntakeCommand.shutdown();
-//        encoderFeederCommand.shutdown();
-
-//        //Move to garden
-        //encoderDriveCommand.EncoderDriveOperate(-24, "BACKWARD");
-        //encoderTurningCommand.EncoderTurningOperate(-63.43, "RIGHT");
-
-//        encoderDriveCommand.EncoderDriveOperate(-12, "BACKWARD");
-//        encoderTurningCommand.EncoderTurningOperate(-80, "RIGHT");
-//
-//
-//
-//
-//        encoderFeederCommand.encoderFeederOperate(-0.25);
-//        encoderIntakeCommand.EncoderIntakeOperate(1);
-//        encoderDriveCommand.EncoderDriveOperate(45, "FORWARD");
-//        encoderDriveCommand.EncoderDriveOperatePower(7, 2, "Forward");
-//        sleep(3000);
-//        encoderIntakeCommand.shutdown();
-
-
-        //Initial shoot
+        /*shoot*/
         encoderShooterCommand.EncoderShooterOperate(5);
-        encoderTurningCommand.EncoderTurningOperate(-90, "RIGHT");
-        encoderStrafingCommand.EncoderStrafeOperatePowerTime(2, -.5, "LEFT");
-
-
-
-        //Garden
-        encoderFeederCommand.encoderFeederOperate(-0.25);
-        encoderIntakeCommand.EncoderIntakeOperate(1);
-        encoderDriveCommand.EncoderDriveOperate(25, "FORWARD");
-        encoderDriveCommand.EncoderDriveOperatePowerTime(4, 0.25, "Forward");
-        encoderIntakeCommand.shutdown();
-        encoderFeederCommand.shutdown();
-
-
-        //Move to shoot again
-        encoderDriveCommand.EncoderDriveOperate(-12, "BACKWARD");
-        encoderStrafingCommand.EncoderDriveOperate(12, "RIGHT");
-        encoderTurningCommand.EncoderTurningOperate(101, "RIGHT");
-        encoderDriveCommand.EncoderDriveOperate(124, "FORWARD");
-        encoderTurningCommand.EncoderTurningOperate(169, "LEFT");
-        encoderDriveCommand.EncoderDriveOperatePowerTime(3, 0.2, "BACKWARD");
-//
-//        //shoot
-        encoderShooterCommand.EncoderShooterOperate(5);
-//        encoderFlywheelCommand.EncoderFlywheelOperate(.5);
-//        encoderFeederCommand.encoderFeederOperate(1);
-//        sleep(2000);
-//        encoderFeederCommand.shutdown();
-//        encoderFlywheelCommand.shutdown();
-//
-//
-//        /*park*/
-        encoderDriveCommand.EncoderDriveOperate(-14, "BACKWARD");
-        encoderStrafingCommand.EncoderDriveOperate(-60, "LEFT");
+        /* intake from garden & park*/
+        encoderStrafingCommand.EncoderDriveOperate(32,"RIGHT" );
+        encoderDriveCommand.EncoderDriveOperate(-76, "BACKWARD");
+        sleep(500);
+        encoderTurningCommand.EncoderTurningOperate(90, "LEFT");
+        encoderDriveCommand.EncoderDriveOperate(-30,"BACKWARD" );
 
 
     }
