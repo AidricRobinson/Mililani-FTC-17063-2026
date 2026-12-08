@@ -53,7 +53,7 @@ public class BlueTeleOp extends OpMode {
         feederCommand = new FeederCommand(feederSubsystem, gamepad2);
 
         flowerSubsystem = new FlowerSubsystem(this);
-        flowerCommand = new FlowerCommand(flowerSubsystem, gamepad1);
+        //flowerCommand = new FlowerCommand(flowerSubsystem, gamepad1);
 
 
 
@@ -73,7 +73,7 @@ public class BlueTeleOp extends OpMode {
         flywheelCommand.operate();
         intakeCommand.operate();
         feederCommand.operate();
-        flowerCommand.operate();
+        flowerCommand.operate(telemetry);
 
     }
     public void stop(){

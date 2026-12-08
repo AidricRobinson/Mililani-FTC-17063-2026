@@ -4,6 +4,9 @@ import static java.lang.Thread.sleep;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.PIDController;
+import org.firstinspires.ftc.teamcode.PIDControllerShooter;
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerSubsystem;
 
 public class FlowerCommand {
@@ -12,33 +15,59 @@ public class FlowerCommand {
     boolean toggley = true;
 
     Gamepad gamepad;
-    public FlowerCommand(FlowerSubsystem flowerSubsystem, Gamepad gamepad){
+    Gamepad gamepad1;
+
+
+    PIDController pidController = new PIDController(.002, 0, 0, .2);
+    public FlowerCommand(FlowerSubsystem flowerSubsystem, Gamepad gamepad, Gamepad gamepad1){
         this.flowerSubsystem = flowerSubsystem;
         this.gamepad = gamepad;
+        this.gamepad1 = gamepad1;
+
+        pidController.createSetPoint(0);
     }
-    public void operate(){
-        if(gamepad.a && toggley)
-        {
-            flowerSubsystem.runUp();
-            toggley = false;
-        }
-        else if (!gamepad.a && !toggley) {
-            toggley = true;
-            flowerSubsystem.shutdown();
-        }
-
-
-        if(gamepad.b && toggle)
-        {
-            flowerSubsystem.runUp();
-            toggle = false;
-        }
-        else if (!gamepad.b && !toggle) {
-            toggle = true;
+    public void operate(Telemetry telemetry) {
+        telemetry.addData("flower encoder: ", flowerSubsystem.getFlowerEncoder());
+        telemetry.update();
+        pidController.setProcessVariable(flowerSubsystem.getFlowerEncoder());
+        if (Math.abs(pidController.getError()) >= 3) {
+            // pid action
+            flowerSubsystem.setPower(pidController.getOutput());
+        } else {
+            flowerSubsystem.setPower(0);
         }
 
+
+        if (gamepad.a || gamepad1.a) {
+            pidController.createSetPoint(110);
+        } else if (gamepad.b || gamepad1.b) {
+            pidController.createSetPoint(0);
+//        }
+//        if((gamepad.a || gamepad1.a)&& toggley)
+//        {
+//
+//            toggley = false;
+//        }
+//        else if (!gamepad.a && !toggley) {
+//            toggley = true;
+//            flowerSubsystem.shutdown();
+//        }
+//
+//
+//        if((gamepad.b || gamepad1.b) && toggle)
+//        {
+//
+//            toggle = false;
+//        }
+//        else if (!gamepad.b && !toggle) {
+//            toggle = true;
+//        }
+
+
+        }
     }
-    public void shutdown(){
+    public void shutdown() {
         flowerSubsystem.shutdown();
     }
+
 }

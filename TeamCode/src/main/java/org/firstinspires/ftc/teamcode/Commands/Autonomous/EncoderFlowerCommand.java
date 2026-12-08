@@ -20,7 +20,7 @@ public class EncoderFlowerCommand {
         startTime = elapsedTime.milliseconds();
         while(elapsedTime.milliseconds() < startTime + 2000)//time is tbd
         {
-            flowerSubsystem.runUp();
+            //flowerSubsystem.runUp();
         }
     }
     public void encoderFlowerDown()
@@ -28,7 +28,7 @@ public class EncoderFlowerCommand {
         startTime = elapsedTime.milliseconds();
         while(elapsedTime.milliseconds() < startTime + 2000)//time is tbd
         {
-            flowerSubsystem.runDown();
+            //flowerSubsystem.runDown();
         }
     }
 
