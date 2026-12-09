@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Commands.Manual;
 import static java.lang.Thread.sleep;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.sun.tools.javac.comp.Flow;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.PIDController;
@@ -19,29 +20,36 @@ public class FlowerCommand {
 
 
     PIDController pidController = new PIDController(.002, 0, 0, .2);
-    public FlowerCommand(FlowerSubsystem flowerSubsystem, Gamepad gamepad, Gamepad gamepad1){
+
+    public FlowerCommand(FlowerSubsystem flowerSubsystem, Gamepad gamepad, Gamepad gamepad1) {
         this.flowerSubsystem = flowerSubsystem;
         this.gamepad = gamepad;
         this.gamepad1 = gamepad1;
 
-        pidController.createSetPoint(0);
+//        pidController.createSetPoint(0);
     }
-    public void operate(Telemetry telemetry) {
-        telemetry.addData("flower encoder: ", flowerSubsystem.getFlowerEncoder());
-        telemetry.update();
-        pidController.setProcessVariable(flowerSubsystem.getFlowerEncoder());
-        if (Math.abs(pidController.getError()) >= 3) {
-            // pid action
-            flowerSubsystem.setPower(pidController.getOutput());
-        } else {
-            flowerSubsystem.setPower(0);
-        }
+        public void operate (){
+//        telemetry.addData("flower encoder: ", flowerSubsystem.getFlowerEncoder());
+//        telemetry.update();
+//        pidController.setProcessVariable(flowerSubsystem.getFlowerEncoder());
+//        if (Math.abs(pidController.getError()) >= 3) {
+//            // pid action
+//            flowerSubsystem.setPower(pidController.getOutput());
+//        } else {
+//            flowerSubsystem.setPower(0);
+//        }
 
 
-        if (gamepad.a || gamepad1.a) {
-            pidController.createSetPoint(110);
-        } else if (gamepad.b || gamepad1.b) {
-            pidController.createSetPoint(0);
+            if (gamepad.a || gamepad1.a) {
+//            pidController.createSetPoint(110);
+                flowerSubsystem.setPower(.5);
+            }
+            else if (gamepad.b || gamepad1.b) {
+//            pidController.createSetPoint(0);
+
+                flowerSubsystem.setPower(-.6);
+
+
 //        }
 //        if((gamepad.a || gamepad1.a)&& toggley)
 //        {
@@ -64,10 +72,15 @@ public class FlowerCommand {
 //        }
 
 
+            }
+            else {
+                flowerSubsystem.setPower(0);
+            }
         }
-    }
-    public void shutdown() {
-        flowerSubsystem.shutdown();
+
+        public void shutdown () {
+            flowerSubsystem.shutdown();
+        }
+
     }
 
-}

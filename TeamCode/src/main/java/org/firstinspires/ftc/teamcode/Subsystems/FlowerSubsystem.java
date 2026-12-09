@@ -15,7 +15,7 @@ public class FlowerSubsystem {
 
     public FlowerSubsystem(OpMode opMode){
         flowerMotor = opMode.hardwareMap.get(DcMotorEx.class,"flowerMotor");
-        flowerMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        flowerMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
 
     }
 

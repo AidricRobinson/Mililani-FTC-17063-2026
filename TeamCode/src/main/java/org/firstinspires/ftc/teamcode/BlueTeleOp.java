@@ -73,7 +73,7 @@ public class BlueTeleOp extends OpMode {
         flywheelCommand.operate();
         intakeCommand.operate();
         feederCommand.operate();
-        flowerCommand.operate(telemetry);
+        flowerCommand.operate();
 
     }
     public void stop(){
