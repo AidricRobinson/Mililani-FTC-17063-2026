@@ -76,10 +76,10 @@ public class EncoderStrafingCommand {
         double startTime = elapsedTime.seconds();
         double endTime = startTime + seconds;
         while (elapsedTime.seconds() < endTime){
-            mecanumDriveSubsystem.setLeftBackPower(power);
+            mecanumDriveSubsystem.setLeftBackPower(-power);
             mecanumDriveSubsystem.setLeftFrontPower(power);
             mecanumDriveSubsystem.setRightBackPower(power);
-            mecanumDriveSubsystem.setRightFrontPower(power);
+            mecanumDriveSubsystem.setRightFrontPower(-power);
         }
         mecanumDriveSubsystem.shutdown();
     }

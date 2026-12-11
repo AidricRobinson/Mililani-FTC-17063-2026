@@ -9,31 +9,31 @@ public class EncoderFlowerCommand {
     ElapsedTime elapsedTime;
     double startTime;
 
-    public EncoderFlowerCommand(FlowerSubsystem flowerSubsystem, ElapsedTime elapsedTime)
-    {
+    public EncoderFlowerCommand(FlowerSubsystem flowerSubsystem, ElapsedTime elapsedTime) {
         this.flowerSubsystem = flowerSubsystem;
         this.elapsedTime = elapsedTime;
     }
 
-    public void encoderFlowerUp()
-    {
+    public void encoderFlowerUp() {
         startTime = elapsedTime.milliseconds();
-        while(elapsedTime.milliseconds() < startTime + 2000)//time is tbd
+        while (elapsedTime.milliseconds() < startTime + 1000)//time is tbd
         {
-            //flowerSubsystem.runUp();
-        }
-    }
-    public void encoderFlowerDown()
-    {
-        startTime = elapsedTime.milliseconds();
-        while(elapsedTime.milliseconds() < startTime + 2000)//time is tbd
-        {
-            //flowerSubsystem.runDown();
+            flowerSubsystem.setPower(.7);
         }
     }
 
-    public void shutdown()
-    {
-        flowerSubsystem.shutdown();
+    public void encoderFlowerDown() {
+        startTime = elapsedTime.milliseconds();
+        while (elapsedTime.milliseconds() < startTime + 1000)//time is tbd
+        {
+            flowerSubsystem.setPower(-1);
+
+        }
     }
+
+        public void shutdown()
+        {
+            flowerSubsystem.shutdown();
+        }
+
 }

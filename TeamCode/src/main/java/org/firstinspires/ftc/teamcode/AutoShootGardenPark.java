@@ -6,20 +6,18 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderDriveCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderFeederCommand;
-import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderFlowerCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderFlywheelCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderIntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderShooterCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderStrafingCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderTurningCommand;
 import org.firstinspires.ftc.teamcode.Subsystems.FeederSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystems.FlowerSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.FlywheelSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
 
-@Autonomous(name = "AutoMain", group = "LinearOpMode")
-public class AutoMain extends LinearOpMode {
+@Autonomous(name = "AutoShootGardenPark", group = "LinearOpMode")
+public class AutoShootGardenPark extends LinearOpMode {
     private FeederSubsystem feederSubsystem;
     //private FlowerSubsystem flowerSubsystem;
     private FlywheelSubsystem flywheelSubsystem;
@@ -59,13 +57,20 @@ public class AutoMain extends LinearOpMode {
 
         waitForStart();
         /*shoot*/
-        encoderShooterCommand.EncoderShooterOperate(5);
+        encoderShooterCommand.EncoderShooterOperate(7);
         /* intake from garden & park*/
-        encoderStrafingCommand.EncoderDriveOperate(32,"RIGHT" );
-        encoderDriveCommand.EncoderDriveOperate(-76, "BACKWARD");
+        encoderDriveCommand.EncoderDriveOperate(-12, "BACKWARD");
         sleep(500);
-        encoderTurningCommand.EncoderTurningOperate(90, "LEFT");
-        encoderDriveCommand.EncoderDriveOperate(-30,"BACKWARD" );
+        encoderStrafingCommand.EncoderStrafeOperatePowerTime(2.5, .6,"RIGHT" );
+        sleep(500);
+        encoderIntakeCommand.EncoderIntakeOperate(1);
+        encoderDriveCommand.EncoderDriveOperatePowerTime(3, .4, "FORWARD");
+        sleep(1000);
+        encoderIntakeCommand.shutdown();
+
+        encoderStrafingCommand.EncoderDriveOperate(-8,"LEFT" );
+        sleep(500);
+        encoderDriveCommand.EncoderDriveOperate(-96,"BACKWARD" );
 
 
     }

@@ -42,12 +42,12 @@ public class FlowerCommand {
 
             if (gamepad.a || gamepad1.a) {
 //            pidController.createSetPoint(110);
-                flowerSubsystem.setPower(.5);
+                flowerSubsystem.setPower(.6);
             }
             else if (gamepad.b || gamepad1.b) {
 //            pidController.createSetPoint(0);
 
-                flowerSubsystem.setPower(-.6);
+                flowerSubsystem.setPower(-.7);
 
 
 //        }
