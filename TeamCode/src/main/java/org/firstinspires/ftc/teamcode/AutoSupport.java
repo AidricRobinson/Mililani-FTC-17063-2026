@@ -48,12 +48,11 @@ public class AutoSupport extends LinearOpMode {
         intakeSubsystem = new IntakeSubsystem(this);
 
 
-
         encoderFeederCommand = new EncoderFeederCommand(feederSubsystem, elapsedTime);
         encoderDriveCommand = new EncoderDriveCommand(mecanumDriveSubsystem, this, telemetry, elapsedTime);
         encoderFlywheelCommand = new EncoderFlywheelCommand(flywheelSubsystem, elapsedTime);
         encoderStrafingCommand = new EncoderStrafingCommand(mecanumDriveSubsystem, this, telemetry, elapsedTime);
-        encoderTurningCommand = new EncoderTurningCommand(mecanumDriveSubsystem, this, telemetry  );
+        encoderTurningCommand = new EncoderTurningCommand(mecanumDriveSubsystem, this, telemetry);
         encoderIntakeCommand = new EncoderIntakeCommand(intakeSubsystem, elapsedTime);
 
         encoderShooterCommand = new EncoderShooterCommand(intakeSubsystem, feederSubsystem, flywheelSubsystem, elapsedTime, telemetry);
@@ -76,24 +75,9 @@ public class AutoSupport extends LinearOpMode {
         encoderShooterCommand.EncoderShooterOperate(5);
 
         //park
-        encoderDriveCommand.EncoderDriveOperate(-14, "BACKWARD");
+        //encoderDriveCommand.EncoderDriveOperate(-14, "BACKWARD");
+        encoderDriveCommand.EncoderDriveOperate(-30, "BACKWARD");
         encoderStrafingCommand.EncoderDriveOperate(-60, "LEFT");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 }
+

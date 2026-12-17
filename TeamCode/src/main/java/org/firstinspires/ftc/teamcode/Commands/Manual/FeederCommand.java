@@ -3,14 +3,13 @@ package org.firstinspires.ftc.teamcode.Commands.Manual;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.Subsystems.FeederSubsystem;
-
 public class FeederCommand {
     FeederSubsystem feederSubsystem;
     Gamepad gamepad;
-
     public FeederCommand(FeederSubsystem feederSubsystem, Gamepad gamepad){
         this.feederSubsystem = feederSubsystem;
         this.gamepad = gamepad;
+
 
     }
 
@@ -22,7 +21,7 @@ public class FeederCommand {
         }
         else if(gamepad.y)
         {
-            feederSubsystem.setPower(1);//tbd
+            feederSubsystem.setPower(.75);//tbd
         }
         else if(gamepad.x)
         {

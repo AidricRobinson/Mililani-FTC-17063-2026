@@ -14,19 +14,19 @@ public class EncoderFlowerCommand {
         this.elapsedTime = elapsedTime;
     }
 
-    public void encoderFlowerUp() {
-        startTime = elapsedTime.milliseconds();
-        while (elapsedTime.milliseconds() < startTime + 1000)//time is tbd
-        {
-            flowerSubsystem.setPower(.7);
-        }
-    }
-
     public void encoderFlowerDown() {
         startTime = elapsedTime.milliseconds();
         while (elapsedTime.milliseconds() < startTime + 1000)//time is tbd
         {
-            flowerSubsystem.setPower(-1);
+            flowerSubsystem.setFlowerPower(1);
+        }
+    }
+
+    public void encoderFlowerUp() {
+        startTime = elapsedTime.milliseconds();
+        while (elapsedTime.milliseconds() < startTime + 1000)//time is tbd
+        {
+            flowerSubsystem.setFlowerPower(-1);
 
         }
     }

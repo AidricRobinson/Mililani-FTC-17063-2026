@@ -60,17 +60,24 @@ public class AutoShootGardenPark extends LinearOpMode {
         encoderShooterCommand.EncoderShooterOperate(7);
         /* intake from garden & park*/
         encoderDriveCommand.EncoderDriveOperate(-12, "BACKWARD");
-        sleep(500);
+        sleep(250);
         encoderStrafingCommand.EncoderStrafeOperatePowerTime(2.5, .6,"RIGHT" );
-        sleep(500);
+        sleep(250);
         encoderIntakeCommand.EncoderIntakeOperate(1);
-        encoderDriveCommand.EncoderDriveOperatePowerTime(3, .4, "FORWARD");
-        sleep(1000);
+        //encoderDriveCommand.EncoderDriveOperatePowerTime(3, .4, "FORWARD");
+        encoderDriveCommand.EncoderDriveOperatePowerTime(3, .3, "FORWARD");
+        encoderTurningCommand.EncoderTurningOperate(-30, "Left");
+        encoderTurningCommand.EncoderTurningOperate(30, "Right");
+        encoderStrafingCommand.EncoderStrafeOperatePowerTime(.5, .25, "Right");
+        encoderDriveCommand.EncoderDriveOperatePowerTime(.5, .25, "Forward");
+        sleep(250);
         encoderIntakeCommand.shutdown();
 
+        //encoderStrafingCommand.EncoderDriveOperate(-8,"LEFT" );
         encoderStrafingCommand.EncoderDriveOperate(-8,"LEFT" );
-        sleep(500);
+        sleep(250);
         encoderDriveCommand.EncoderDriveOperate(-96,"BACKWARD" );
+        encoderTurningCommand.EncoderTurningOperate(-90, "Left");
 
 
     }

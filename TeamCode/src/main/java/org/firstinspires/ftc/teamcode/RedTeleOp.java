@@ -1,20 +1,26 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.ams.AMSColorSensor;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Commands.Autonomous.EncoderTurningCommand;
+import org.firstinspires.ftc.teamcode.Commands.Manual.AutoAlignCommand;
 import org.firstinspires.ftc.teamcode.Commands.Manual.FeederCommand;
 import org.firstinspires.ftc.teamcode.Commands.Manual.FlowerCommand;
 import org.firstinspires.ftc.teamcode.Commands.Manual.FlywheelCommand;
 import org.firstinspires.ftc.teamcode.Commands.Manual.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.Manual.LimeLightCommand;
+import org.firstinspires.ftc.teamcode.Commands.Manual.WaitShootCommand;
 import org.firstinspires.ftc.teamcode.Subsystems.FlywheelSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerSubsystem;
+
+import java.util.Base64;
 
 @TeleOp(name="RedTeleOp")
 
@@ -35,6 +41,10 @@ public class RedTeleOp extends OpMode {
     private MecanumDriveSubsystem mecanumDriveSubsystem;
     private Limelight3A limelight;
     private LimeLightCommand limeLightCommand;
+    private AutoAlignCommand autoAlignCommand;
+    private WaitShootCommand waitShootCommand;
+
+
 
 
 
@@ -44,7 +54,7 @@ public class RedTeleOp extends OpMode {
      mecanumDriveSubsystem = new MecanumDriveSubsystem(this.hardwareMap,this);
 
         flywheelSubsystem = new FlywheelSubsystem(this);
-        flywheelCommand = new FlywheelCommand(flywheelSubsystem, gamepad2/*, limeLightCommand*/, telemetry);
+        flywheelCommand = new FlywheelCommand(flywheelSubsystem, gamepad2/*, limeLightCommand*/);
 
         intakeSubsystem = new IntakeSubsystem(this);
         intakeCommand = new IntakeCommand(intakeSubsystem, gamepad1, gamepad2);
@@ -54,6 +64,8 @@ public class RedTeleOp extends OpMode {
 
         flowerSubsystem = new FlowerSubsystem(this);
         flowerCommand = new FlowerCommand(flowerSubsystem, gamepad1, gamepad2);
+        autoAlignCommand = new AutoAlignCommand(gamepad1, mecanumDriveSubsystem);
+        waitShootCommand = new WaitShootCommand( flywheelSubsystem, feederSubsystem, gamepad2, intakeSubsystem);
 
 
 
@@ -70,10 +82,12 @@ public class RedTeleOp extends OpMode {
 //
 //
         mecanumDriveSubsystem.operate(gamepad1, telemetry);
-        flywheelCommand.operate();
+        flywheelCommand.operate(gamepad2, telemetry);
         intakeCommand.operate();
         feederCommand.operate();
         flowerCommand.operate();
+        //autoAlignCommand.operate();
+        waitShootCommand.Operate();
 
     }
     public void stop(){
@@ -82,5 +96,7 @@ public class RedTeleOp extends OpMode {
         intakeSubsystem.shutdown();
         flowerSubsystem.shutdown();
         feederSubsystem.shutdown();
+        //autoAlignCommand.shutdown();
+        waitShootCommand.shutdown();
     }
 }

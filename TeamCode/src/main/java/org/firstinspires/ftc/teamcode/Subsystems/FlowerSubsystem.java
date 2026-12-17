@@ -19,7 +19,7 @@ public class FlowerSubsystem {
 
     }
 
-    public void setPower(double power)
+    public void setFlowerPower(double power)
     {
 //        int rotation = (int) (28/3); //test how far to turn
 //        int start = flowerMotor.getCurrentPosition();
@@ -33,6 +33,7 @@ public class FlowerSubsystem {
 //                break;
 //            }
 //        }
+
 
         flowerMotor.setPower(power);
     }

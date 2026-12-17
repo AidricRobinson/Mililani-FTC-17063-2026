@@ -19,6 +19,6 @@ public class Constants {
     }
 
     public static class WaitTime {
-        public static final int supportAutoWait = 0;//miliseconds
+        public static final int supportAutoWait = 11000;//miliseconds
     }
 }

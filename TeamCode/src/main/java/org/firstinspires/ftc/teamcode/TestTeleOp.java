@@ -37,7 +37,7 @@ public class TestTeleOp extends OpMode {
 //        mecanumDriveSubsystem = new MecanumDriveSubsystem(this.hardwareMap,this);
 
         flywheelSubsystem = new FlywheelSubsystem(this);
-        flywheelCommand = new FlywheelCommand(flywheelSubsystem, gamepad2/*, limeLightCommand*/, this.telemetry);
+        flywheelCommand = new FlywheelCommand(flywheelSubsystem, gamepad2/*, limeLightCommand*/);
 
 //        intakeSubsystem = new IntakeSubsystem(this);
 //        intakeCommand = new IntakeCommand(intakeSubsystem, gamepad1);
@@ -51,7 +51,7 @@ public class TestTeleOp extends OpMode {
     @Override
     public void loop() {
 //        mecanumDriveSubsystem.operate(gamepad1, telemetry);
-        flywheelCommand.operate();
+        flywheelCommand.operate(gamepad2, telemetry);
 //        intakeCommand.operate();
 //        feederCommand.operate();
 //        flowerCommand.operate();
